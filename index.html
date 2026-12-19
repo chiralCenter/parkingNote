@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="어디주차" />
+    <meta name="description" content="다음에 찾기 쉽도록, 마지막 주차 장소를 기억해요." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>어디주차 · 나의 주차 메모</title>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <a class="brand" href="./" aria-label="어디주차 홈"><span class="brand-icon">P<span>•</span></span>어디주차</a>
+        <span class="header-note">나의 주차 메모</span>
+      </header>
+
+      <section class="intro">
+        <span class="eyebrow">PARK, NOTE, FIND.</span>
+        <h1>어디에 뒀더라?<br /><span>여기 기억해 둘게요.</span></h1>
+        <p>집에서 조금 멀리 주차한 날에도,<br />다음번엔 헤매지 않도록.</p>
+      </section>
+
+      <section class="parking-card" aria-labelledby="last-title">
+        <div class="card-top"><h2 id="last-title"><span class="status-dot"></span>마지막 주차 장소</h2><span class="card-tag" id="record-tag">아직 기록이 없어요</span></div>
+        <div id="empty-state" class="empty-state">
+          <div class="parking-illustration" aria-hidden="true"><span class="parking-sign">P</span><svg viewBox="0 0 140 70" fill="none"><path d="M24 43 34 20a8 8 0 0 1 7-5h50a9 9 0 0 1 8 5l12 23" fill="#e0e8c5" stroke="#54712e" stroke-width="3"/><path d="M43 22h45l8 19H34l9-19Z" fill="#fafbf5"/><rect x="18" y="39" width="100" height="23" rx="9" fill="#b8d18a" stroke="#54712e" stroke-width="3"/><path d="M31 47h10m54 0h10" stroke="#fafbf5" stroke-width="5" stroke-linecap="round"/><rect x="30" y="59" width="12" height="9" rx="3" fill="#344726"/><rect x="94" y="59" width="12" height="9" rx="3" fill="#344726"/></svg></div>
+          <h3>주차한 곳을 남겨 보세요</h3>
+          <p>아래에 기록하면 다음에 열 때 바로 보여요.</p>
+        </div>
+        <div id="saved-state" class="saved-state" hidden>
+          <div class="saved-location"><span id="saved-floor" class="saved-floor"></span><div class="location-copy"><span class="location-label">주차 위치</span><h3 id="saved-place"></h3><p id="saved-memo" class="saved-memo" hidden></p></div></div>
+          <div class="saved-bottom"><time id="saved-date"></time><button type="button" id="edit-button">위치 수정 <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="form-title">
+        <div class="section-heading"><h2 id="form-title">지금 주차한 곳 남기기</h2><span>동 · 라인 · 층 선택</span></div>
+        <form id="parking-form">
+          <fieldset><legend><span class="step">01</span>어느 동, 어느 라인 근처인가요?</legend>
+            <label class="sr-only" for="building">동 선택</label>
+            <select id="building" name="building" required>
+              <option value="" disabled selected>동을 선택해 주세요</option>
+              <option value="101">101동</option><option value="102">102동</option><option value="103">103동</option><option value="104">104동</option><option value="105">105동</option><option value="106">106동</option><option value="107">107동</option><option value="108">108동</option><option value="109">109동</option><option value="110">110동</option><option value="111">111동</option>
+            </select>
+            <fieldset class="line-fieldset"><legend class="sr-only">라인 선택</legend><div class="line-options">
+              <label class="line-option"><input type="radio" name="line" value="12" checked /><span>1·2라인<span class="check" aria-hidden="true">✓</span></span></label>
+              <label class="line-option"><input type="radio" name="line" value="34" /><span>3·4라인<span class="check" aria-hidden="true">✓</span></span></label>
+            </div></fieldset>
+          </fieldset>
+          <fieldset><legend><span class="step">02</span>몇 층에 주차했나요?</legend>
+            <div class="floor-options">
+              <label class="floor-option"><input type="radio" name="floor" value="B1" checked /><span><span class="floor-code">B1</span><span>지하 1층</span><span class="check" aria-hidden="true">✓</span></span></label>
+              <label class="floor-option"><input type="radio" name="floor" value="B2" /><span><span class="floor-code">B2</span><span>지하 2층</span><span class="check" aria-hidden="true">✓</span></span></label>
+            </div>
+          </fieldset>
+          <label class="place-label" for="place"><span class="step">03</span>더 기억할 내용이 있나요? <span class="optional">선택</span></label>
+          <input id="place" name="place" type="text" maxlength="100" placeholder="예: 24번 기둥 옆, 출입구 오른쪽" autocomplete="off" enterkeyhint="done" aria-describedby="place-hint" />
+          <p class="field-hint" id="place-hint">동·라인·층만 저장해도 돼요. 기둥 번호는 필요할 때 적어 주세요.</p>
+          <button type="submit" class="save-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg><span id="save-label">이곳에 주차했어요</span><span aria-hidden="true">→</span></button>
+          <button type="button" id="cancel-button" class="cancel-button" hidden>수정 취소</button>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <footer><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg><span>기록은 이 기기의 브라우저에만 저장돼요.<br />브라우저 데이터를 지우면 기록도 사라져요.</span></footer>
+    </main>
+  </body>
+</html>
