@@ -1,5 +1,5 @@
-const CACHE = 'where-parked-v5';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'where-parked-v6';
+const ASSETS = ['./', './index.html', './style.css', './app.js', './icon.svg', './icon.svg?v=2', './favicon-32.png', './apple-touch-icon.png', './apple-touch-icon.png?v=2', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
